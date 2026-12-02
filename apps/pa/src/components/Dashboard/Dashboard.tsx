@@ -5,12 +5,12 @@ import { useApp } from '../../contexts/AppContext';
 
 const Dashboard: React.FC = () => {
   const { state, dispatch } = useApp();
-  
+
   const today = new Date();
-  const todayTasks = state.tasks.filter(task => 
+  const todayTasks = state.tasks.filter(task =>
     task.dueDate && format(new Date(task.dueDate), 'yyyy-MM-dd') === format(today, 'yyyy-MM-dd')
   );
-  
+
   const completedTasksToday = todayTasks.filter(task => task.completed);
   const pendingTasks = state.tasks.filter(task => !task.completed);
   const recentNotes = state.notes.slice(-3);
@@ -20,29 +20,29 @@ const Dashboard: React.FC = () => {
   const currentMonth = new Date();
   const monthlyTransactions = state.transactions.filter(t => {
     const transactionDate = new Date(t.date);
-    return transactionDate.getMonth() === currentMonth.getMonth() && 
+    return transactionDate.getMonth() === currentMonth.getMonth() &&
            transactionDate.getFullYear() === currentMonth.getFullYear();
   });
-  
+
   const monthlyIncome = monthlyTransactions
     .filter(t => t.type === 'income')
     .reduce((sum, t) => sum + t.amount, 0);
-  
+
   const monthlyExpenses = monthlyTransactions
     .filter(t => t.type === 'expense')
     .reduce((sum, t) => sum + t.amount, 0);
 
   // Health summary
-  const todayMeals = state.mealEntries.filter(meal => 
+  const todayMeals = state.mealEntries.filter(meal =>
     format(new Date(meal.date), 'yyyy-MM-dd') === format(today, 'yyyy-MM-dd')
   );
-  
+
   const dailyCalories = todayMeals.reduce((sum, meal) => sum + meal.totalCalories, 0);
 
   // Habits summary
   const activeHabits = state.habits.filter(habit => habit.completions.length > 0);
-  const avgStreak = activeHabits.length > 0 
-    ? activeHabits.reduce((sum, habit) => sum + habit.streak, 0) / activeHabits.length 
+  const avgStreak = activeHabits.length > 0
+    ? activeHabits.reduce((sum, habit) => sum + habit.streak, 0) / activeHabits.length
     : 0;
 
   // Unread notifications
@@ -197,8 +197,8 @@ const Dashboard: React.FC = () => {
       {/* Stats Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         {stats.map((stat, index) => (
-          <div 
-            key={index} 
+          <div
+            key={index}
             onClick={stat.action}
             className="bg-white dark:bg-slate-800 rounded-lg p-4 border border-slate-200 dark:border-slate-700 cursor-pointer hover:shadow-md transition-all duration-200"
           >
@@ -245,7 +245,7 @@ const Dashboard: React.FC = () => {
           <div className="p-4 border-b border-slate-200 dark:border-slate-700">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Today's Tasks</h3>
-              <button 
+              <button
                 onClick={() => dispatch({ type: 'SET_ACTIVE_VIEW', payload: 'tasks' })}
                 className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
               >
@@ -302,7 +302,7 @@ const Dashboard: React.FC = () => {
           <div className="p-4 border-b border-slate-200 dark:border-slate-700">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Recent Notes</h3>
-              <button 
+              <button
                 onClick={() => dispatch({ type: 'SET_ACTIVE_VIEW', payload: 'notes' })}
                 className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
               >
@@ -314,8 +314,8 @@ const Dashboard: React.FC = () => {
             {recentNotes.length > 0 ? (
               <div className="space-y-3">
                 {recentNotes.map(note => (
-                  <div 
-                    key={note.id} 
+                  <div
+                    key={note.id}
                     onClick={() => dispatch({ type: 'SET_ACTIVE_VIEW', payload: 'notes' })}
                     className="p-3 rounded-lg border border-slate-200 dark:border-slate-600 hover:border-emerald-300 dark:hover:border-emerald-600 transition-colors cursor-pointer"
                   >
@@ -355,7 +355,7 @@ const Dashboard: React.FC = () => {
           <div className="p-4 border-b border-slate-200 dark:border-slate-700">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Goal Progress</h3>
-              <button 
+              <button
                 onClick={() => dispatch({ type: 'SET_ACTIVE_VIEW', payload: 'goals' })}
                 className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors text-sm"
               >
@@ -394,7 +394,7 @@ const Dashboard: React.FC = () => {
           <div className="p-4 border-b border-slate-200 dark:border-slate-700">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-slate-900 dark:text-white">This Month's Finances</h3>
-              <button 
+              <button
                 onClick={() => dispatch({ type: 'SET_ACTIVE_VIEW', payload: 'finance' })}
                 className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors text-sm"
               >

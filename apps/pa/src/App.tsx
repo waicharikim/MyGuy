@@ -63,7 +63,7 @@ const AppContent: React.FC = () => {
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors">
       <Header />
       <Navigation />
-      
+
       <main className="md:ml-64 pt-16 pb-20 md:pb-6">
         <div className="container mx-auto px-4 py-6 max-w-7xl">
           {renderActiveView()}

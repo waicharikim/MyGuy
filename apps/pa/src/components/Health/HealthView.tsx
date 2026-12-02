@@ -91,7 +91,7 @@ const HealthView: React.FC = () => {
     };
     dispatch({ type: 'SET_NUTRITION_PROFILE', payload: newProfile });
     setShowNutritionSetup(false);
-    
+
     // Show success notification
     dispatch({
       type: 'ADD_NOTIFICATION',
@@ -105,7 +105,7 @@ const HealthView: React.FC = () => {
         read: false
       }
     });
-    
+
     setLastAction({
       type: 'success',
       message: `✅ Nutrition profile created! Daily target: ${calculated.dailyCalories} calories`
@@ -244,7 +244,7 @@ const HealthView: React.FC = () => {
     };
 
     dispatch({ type: 'ADD_GROCERY_LIST', payload: newGroceryList });
-    
+
     // Add success notification
     dispatch({
       type: 'ADD_NOTIFICATION',
@@ -305,7 +305,7 @@ const HealthView: React.FC = () => {
     for (let i = 0; i < 7; i++) {
       const date = new Date();
       date.setDate(date.getDate() + i);
-      
+
       mealPlan.meals.push({
         date: date.toISOString().split('T')[0],
         breakfast: RECIPE_DATABASE[0]?.id,
@@ -405,8 +405,8 @@ const HealthView: React.FC = () => {
               <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
                 <div
                   className="bg-orange-500 h-2 rounded-full transition-all duration-300"
-                  style={{ 
-                    width: `${Math.min((dailyTotals.calories / state.nutritionProfile.dailyCalories) * 100, 100)}%` 
+                  style={{
+                    width: `${Math.min((dailyTotals.calories / state.nutritionProfile.dailyCalories) * 100, 100)}%`
                   }}
                 />
               </div>
@@ -428,8 +428,8 @@ const HealthView: React.FC = () => {
               <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
                 <div
                   className="bg-red-500 h-2 rounded-full transition-all duration-300"
-                  style={{ 
-                    width: `${Math.min((dailyTotals.protein / state.nutritionProfile.macros.protein) * 100, 100)}%` 
+                  style={{
+                    width: `${Math.min((dailyTotals.protein / state.nutritionProfile.macros.protein) * 100, 100)}%`
                   }}
                 />
               </div>
@@ -451,8 +451,8 @@ const HealthView: React.FC = () => {
               <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
                 <div
                   className="bg-blue-500 h-2 rounded-full transition-all duration-300"
-                  style={{ 
-                    width: `${Math.min((dailyTotals.carbs / state.nutritionProfile.macros.carbs) * 100, 100)}%` 
+                  style={{
+                    width: `${Math.min((dailyTotals.carbs / state.nutritionProfile.macros.carbs) * 100, 100)}%`
                   }}
                 />
               </div>
@@ -474,8 +474,8 @@ const HealthView: React.FC = () => {
               <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
                 <div
                   className="bg-yellow-500 h-2 rounded-full transition-all duration-300"
-                  style={{ 
-                    width: `${Math.min((dailyTotals.fat / state.nutritionProfile.macros.fat) * 100, 100)}%` 
+                  style={{
+                    width: `${Math.min((dailyTotals.fat / state.nutritionProfile.macros.fat) * 100, 100)}%`
                   }}
                 />
               </div>
@@ -600,7 +600,7 @@ const HealthView: React.FC = () => {
                     {store.items.map(itemId => {
                       const item = list.items.find(i => i.id === itemId);
                       if (!item) return null;
-                      
+
                       return (
                         <div key={item.id} className="flex items-center space-x-2 p-2 bg-slate-50 dark:bg-slate-700 rounded">
                           <input
@@ -609,7 +609,7 @@ const HealthView: React.FC = () => {
                             onChange={() => {
                               const updatedList = {
                                 ...list,
-                                items: list.items.map(i => 
+                                items: list.items.map(i =>
                                   i.id === item.id ? { ...i, purchased: !i.purchased } : i
                                 )
                               };
@@ -768,21 +768,21 @@ const HealthView: React.FC = () => {
 
       {/* Modals */}
       {showNutritionSetup && (
-        <NutritionSetupModal 
-          onSave={handleSetNutritionProfile} 
-          onClose={() => setShowNutritionSetup(false)} 
+        <NutritionSetupModal
+          onSave={handleSetNutritionProfile}
+          onClose={() => setShowNutritionSetup(false)}
         />
       )}
       {showAddMeal && (
-        <AddMealModal 
+        <AddMealModal
           onAdd={(meal) => {
             dispatch({ type: 'ADD_MEAL_ENTRY', payload: meal });
             setLastAction({
               type: 'success',
               message: `✅ Logged ${meal.mealType} - ${meal.totalCalories} calories`
             });
-          }} 
-          onClose={() => setShowAddMeal(false)} 
+          }}
+          onClose={() => setShowAddMeal(false)}
         />
       )}
     </div>
@@ -818,7 +818,7 @@ const NutritionSetupModal: React.FC<{
         <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
           We'll calculate your personalized nutrition needs based on your goals and activity level.
         </p>
-        
+
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-2 gap-4">
             <div>
@@ -972,7 +972,7 @@ const AddMealModal: React.FC<{
       if (!food) return totals;
 
       const multiplier = selectedFood.grams / 100; // Convert to per 100g
-      
+
       return {
         calories: totals.calories + (food.caloriesPer100g * multiplier),
         protein: totals.protein + (food.macrosPer100g.protein * multiplier),

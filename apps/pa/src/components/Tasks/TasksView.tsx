@@ -171,7 +171,7 @@ const AddTaskModal: React.FC<{
               required
             />
           </div>
-          
+
           <div>
             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
               Description

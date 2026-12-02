@@ -11,7 +11,7 @@ const GoalsView: React.FC = () => {
   const [selectedGoal, setSelectedGoal] = useState<Goal | null>(null);
   const [filter, setFilter] = useState<Goal['category'] | 'all'>('all');
 
-  const filteredGoals = state.goals.filter(goal => 
+  const filteredGoals = state.goals.filter(goal =>
     filter === 'all' || goal.category === filter
   );
 
@@ -33,7 +33,7 @@ const GoalsView: React.FC = () => {
     const milestones: Milestone[] = template.milestones.map((milestone, index) => {
       const dueDate = new Date();
       dueDate.setDate(dueDate.getDate() + parseInt(milestone.dueDate));
-      
+
       return {
         id: `milestone-${Date.now()}-${index}`,
         title: milestone.title,
@@ -47,7 +47,7 @@ const GoalsView: React.FC = () => {
     const actionSteps: ActionStep[] = template.actionSteps.map((step, index) => {
       const dueDate = new Date();
       dueDate.setDate(dueDate.getDate() + parseInt(step.dueDate));
-      
+
       return {
         id: `action-${Date.now()}-${index}`,
         title: step.title,
@@ -282,16 +282,16 @@ const GoalsView: React.FC = () => {
 
       {/* Modals */}
       {showTemplates && (
-        <TemplatesModal 
+        <TemplatesModal
           onUseTemplate={handleUseTemplate}
-          onClose={() => setShowTemplates(false)} 
+          onClose={() => setShowTemplates(false)}
         />
       )}
-      
+
       {showAddGoal && (
-        <AddGoalModal 
-          onAdd={handleAddGoal} 
-          onClose={() => setShowAddGoal(false)} 
+        <AddGoalModal
+          onAdd={handleAddGoal}
+          onClose={() => setShowAddGoal(false)}
         />
       )}
 
@@ -318,7 +318,7 @@ const TemplatesModal: React.FC<{
           <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Goal Templates</h3>
           <p className="text-sm text-slate-600 dark:text-slate-400">Choose a proven template to get started quickly</p>
         </div>
-        
+
         <div className="p-6 space-y-4">
           {GOAL_TEMPLATES.map(template => (
             <div key={template.id} className="border border-slate-200 dark:border-slate-700 rounded-lg p-4">
@@ -339,7 +339,7 @@ const TemplatesModal: React.FC<{
                   Use Template
                 </button>
               </div>
-              
+
               <div className="grid md:grid-cols-2 gap-4 text-sm">
                 <div>
                   <h5 className="font-medium text-slate-700 dark:text-slate-300 mb-2">Key Milestones:</h5>
@@ -365,7 +365,7 @@ const TemplatesModal: React.FC<{
             </div>
           ))}
         </div>
-        
+
         <div className="p-6 border-t border-slate-200 dark:border-slate-700">
           <button
             onClick={onClose}
@@ -544,7 +544,7 @@ const AddGoalModal: React.FC<{
               required
             />
           </div>
-          
+
           <div>
             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
               Description

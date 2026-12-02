@@ -37,11 +37,11 @@ const FinanceView: React.FC = () => {
     const spent = currentMonthTransactions
       .filter(t => t.type === 'expense' && t.category === budget.category)
       .reduce((sum, t) => sum + t.amount, 0);
-    
+
     const percentage = (spent / budget.limit) * 100;
     const isOverBudget = percentage > 100;
     const isNearLimit = percentage > (budget.alertThreshold || 80);
-    
+
     return {
       ...budget,
       spent,
@@ -68,7 +68,7 @@ const FinanceView: React.FC = () => {
     };
     dispatch({ type: 'ADD_TRANSACTION', payload: newTransaction });
     setShowAddTransaction(false);
-    
+
     // Show success notification
     dispatch({
       type: 'ADD_NOTIFICATION',
@@ -107,7 +107,7 @@ const FinanceView: React.FC = () => {
     dispatch({ type: 'ADD_BUDGET', payload: newBudget });
     setShowAddBudget(false);
     setIsCreatingBudget(false);
-    
+
     // Show success notification
     dispatch({
       type: 'ADD_NOTIFICATION',
@@ -135,7 +135,7 @@ const FinanceView: React.FC = () => {
     };
     dispatch({ type: 'ADD_FINANCIAL_GOAL', payload: newGoal });
     setShowAddGoal(false);
-    
+
     // Show success notification
     dispatch({
       type: 'ADD_NOTIFICATION',
@@ -230,7 +230,7 @@ const FinanceView: React.FC = () => {
               .filter(b => b.isOverBudget || b.isNearLimit)
               .map(budget => (
                 <p key={budget.id} className="text-sm text-yellow-700 dark:text-yellow-300">
-                  {budget.isOverBudget 
+                  {budget.isOverBudget
                     ? `⚠️ ${budget.category}: Over budget by $${Math.abs(budget.remaining).toLocaleString()}`
                     : `🔔 ${budget.category}: ${budget.percentage.toFixed(0)}% of budget used`
                   }
@@ -305,7 +305,7 @@ const FinanceView: React.FC = () => {
                 const progress = (goal.currentAmount / goal.targetAmount) * 100;
                 const remaining = goal.targetAmount - goal.currentAmount;
                 const daysLeft = Math.ceil((new Date(goal.targetDate).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
-                
+
                 return (
                   <div key={goal.id} className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -389,8 +389,8 @@ const FinanceView: React.FC = () => {
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
                   <div className={`p-2 rounded-lg ${
-                    transaction.type === 'income' 
-                      ? 'bg-green-100 dark:bg-green-900/30' 
+                    transaction.type === 'income'
+                      ? 'bg-green-100 dark:bg-green-900/30'
                       : 'bg-red-100 dark:bg-red-900/30'
                   }`}>
                     {transaction.type === 'income' ? (
@@ -408,8 +408,8 @@ const FinanceView: React.FC = () => {
                 </div>
                 <div className="text-right">
                   <p className={`font-semibold ${
-                    transaction.type === 'income' 
-                      ? 'text-green-600 dark:text-green-400' 
+                    transaction.type === 'income'
+                      ? 'text-green-600 dark:text-green-400'
                       : 'text-red-600 dark:text-red-400'
                   }`}>
                     {transaction.type === 'income' ? '+' : '-'}${transaction.amount.toLocaleString()}
@@ -455,7 +455,7 @@ const FinanceView: React.FC = () => {
                   <p className="text-sm text-slate-500">Budget limit</p>
                 </div>
               </div>
-              
+
               {progress && (
                 <div className="space-y-2">
                   <div className="flex justify-between text-sm">
@@ -508,7 +508,7 @@ const FinanceView: React.FC = () => {
           const remaining = goal.targetAmount - goal.currentAmount;
           const daysLeft = Math.ceil((new Date(goal.targetDate).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
           const monthlyNeeded = remaining / Math.max(daysLeft / 30, 1);
-          
+
           return (
             <div key={goal.id} className="bg-white dark:bg-slate-800 rounded-lg p-6 border border-slate-200 dark:border-slate-700">
               <div className="flex items-center justify-between mb-4">
@@ -523,7 +523,7 @@ const FinanceView: React.FC = () => {
                   <p className="text-sm text-slate-500">Complete</p>
                 </div>
               </div>
-              
+
               <div className="space-y-3">
                 <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-3">
                   <div
@@ -531,7 +531,7 @@ const FinanceView: React.FC = () => {
                     style={{ width: `${Math.min(progress, 100)}%` }}
                   />
                 </div>
-                
+
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div>
                     <p className="text-slate-600 dark:text-slate-400">Current Amount</p>
@@ -558,7 +558,7 @@ const FinanceView: React.FC = () => {
                     </p>
                   </div>
                 </div>
-                
+
                 <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-700">
                   <span className="text-sm text-slate-600 dark:text-slate-400">
                     Target Date: {format(new Date(goal.targetDate), 'MMM d, yyyy')}
@@ -649,22 +649,22 @@ const FinanceView: React.FC = () => {
 
       {/* Modals */}
       {showAddTransaction && (
-        <AddTransactionModal 
-          onAdd={handleAddTransaction} 
-          onClose={() => setShowAddTransaction(false)} 
+        <AddTransactionModal
+          onAdd={handleAddTransaction}
+          onClose={() => setShowAddTransaction(false)}
         />
       )}
       {showAddBudget && (
-        <AddBudgetModal 
-          onAdd={handleAddBudget} 
+        <AddBudgetModal
+          onAdd={handleAddBudget}
           onClose={() => setShowAddBudget(false)}
           isCreating={isCreatingBudget}
         />
       )}
       {showAddGoal && (
-        <AddGoalModal 
-          onAdd={handleAddGoal} 
-          onClose={() => setShowAddGoal(false)} 
+        <AddGoalModal
+          onAdd={handleAddGoal}
+          onClose={() => setShowAddGoal(false)}
         />
       )}
     </div>

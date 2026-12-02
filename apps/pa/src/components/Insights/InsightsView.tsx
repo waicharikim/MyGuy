@@ -21,7 +21,7 @@ const InsightsView: React.FC = () => {
     const currentMonth = new Date();
     const monthStart = startOfMonth(currentMonth);
     const monthEnd = endOfMonth(currentMonth);
-    
+
     const monthlyTransactions = state.transactions.filter(t =>
       isWithinInterval(new Date(t.date), { start: monthStart, end: monthEnd })
     );

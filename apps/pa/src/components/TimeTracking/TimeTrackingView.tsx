@@ -102,7 +102,7 @@ const TimeTrackingView: React.FC = () => {
           <div className="text-6xl font-mono font-bold text-slate-900 dark:text-white mb-4">
             {formatDuration(getElapsedTime())}
           </div>
-          
+
           {state.activeTimeEntry ? (
             <div className="space-y-4">
               <div>
@@ -113,7 +113,7 @@ const TimeTrackingView: React.FC = () => {
                   {state.activeTimeEntry.category}
                 </p>
               </div>
-              
+
               <div className="flex items-center justify-center space-x-4">
                 <span className="text-sm text-slate-600 dark:text-slate-400">How productive was this session?</span>
                 <div className="flex space-x-2">
@@ -132,7 +132,7 @@ const TimeTrackingView: React.FC = () => {
                   ))}
                 </div>
               </div>
-              
+
               <button
                 onClick={() => handleStopTimer(3)}
                 className="flex items-center space-x-2 bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition-colors"
@@ -163,7 +163,7 @@ const TimeTrackingView: React.FC = () => {
                   <option value="break">Break</option>
                 </select>
               </div>
-              
+
               <button
                 onClick={handleStartTimer}
                 disabled={!activeActivity.trim()}

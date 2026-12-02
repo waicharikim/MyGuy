@@ -10,7 +10,7 @@ const NotesView: React.FC = () => {
   const [selectedTag, setSelectedTag] = useState<string>('all');
 
   const allTags = Array.from(new Set(state.notes.flatMap(note => note.tags)));
-  
+
   const filteredNotes = state.notes.filter(note => {
     const matchesSearch = note.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          note.content.toLowerCase().includes(searchTerm.toLowerCase());
@@ -55,7 +55,7 @@ const NotesView: React.FC = () => {
             className="w-full pl-10 pr-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
-        
+
         <select
           value={selectedTag}
           onChange={(e) => setSelectedTag(e.target.value)}
@@ -81,11 +81,11 @@ const NotesView: React.FC = () => {
               </h3>
               <FileText className="w-4 h-4 text-slate-400" />
             </div>
-            
+
             <p className="text-sm text-slate-600 dark:text-slate-400 mb-3 line-clamp-3">
               {note.content}
             </p>
-            
+
             <div className="flex flex-wrap gap-1 mb-3">
               {note.tags.map(tag => (
                 <span
@@ -96,7 +96,7 @@ const NotesView: React.FC = () => {
                 </span>
               ))}
             </div>
-            
+
             <div className="text-xs text-slate-500">
               {new Date(note.updatedAt).toLocaleDateString()}
             </div>
@@ -172,7 +172,7 @@ const AddNoteModal: React.FC<{
               required
             />
           </div>
-          
+
           <div>
             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
               Content
@@ -207,7 +207,7 @@ const AddNoteModal: React.FC<{
                 <Tag className="w-4 h-4" />
               </button>
             </div>
-            
+
             <div className="flex flex-wrap gap-1">
               {formData.tags.map(tag => (
                 <span

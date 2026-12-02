@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useReducer, useEffect } from 'react';
-import { 
+import {
   Task, Note, Goal, CalendarEvent, Transaction, Budget, FinancialGoal,
   NutritionProfile, FoodItem, MealEntry, GroceryList, Habit, TimeEntry,
   ProductivityMetrics, Insight, Recommendation, Recipe, MealPlan
@@ -11,12 +11,12 @@ interface AppState {
   notes: Note[];
   goals: Goal[];
   events: CalendarEvent[];
-  
+
   // Financial management
   transactions: Transaction[];
   budgets: Budget[];
   financialGoals: FinancialGoal[];
-  
+
   // Health & nutrition
   nutritionProfile: NutritionProfile | null;
   foodDatabase: FoodItem[];
@@ -24,21 +24,21 @@ interface AppState {
   groceryLists: GroceryList[];
   recipes: Recipe[];
   mealPlans: MealPlan[];
-  
+
   // Habits & time tracking
   habits: Habit[];
   timeEntries: TimeEntry[];
   productivityMetrics: ProductivityMetrics[];
-  
+
   // AI insights
   insights: Insight[];
   recommendations: Recommendation[];
-  
+
   // UI state
   darkMode: boolean;
   activeView: string;
   activeTimeEntry: TimeEntry | null;
-  
+
   // Notifications & Reminders
   notifications: Notification[];
   reminders: Reminder[];
@@ -70,27 +70,27 @@ interface Reminder {
   snoozedUntil?: string;
 }
 
-type AppAction = 
+type AppAction =
   // Tasks
   | { type: 'ADD_TASK'; payload: Task }
   | { type: 'UPDATE_TASK'; payload: Task }
   | { type: 'DELETE_TASK'; payload: string }
-  
+
   // Notes
   | { type: 'ADD_NOTE'; payload: Note }
   | { type: 'UPDATE_NOTE'; payload: Note }
   | { type: 'DELETE_NOTE'; payload: string }
-  
+
   // Goals
   | { type: 'ADD_GOAL'; payload: Goal }
   | { type: 'UPDATE_GOAL'; payload: Goal }
   | { type: 'DELETE_GOAL'; payload: string }
-  
+
   // Events
   | { type: 'ADD_EVENT'; payload: CalendarEvent }
   | { type: 'UPDATE_EVENT'; payload: CalendarEvent }
   | { type: 'DELETE_EVENT'; payload: string }
-  
+
   // Financial
   | { type: 'ADD_TRANSACTION'; payload: Transaction }
   | { type: 'UPDATE_TRANSACTION'; payload: Transaction }
@@ -99,7 +99,7 @@ type AppAction =
   | { type: 'UPDATE_BUDGET'; payload: Budget }
   | { type: 'ADD_FINANCIAL_GOAL'; payload: FinancialGoal }
   | { type: 'UPDATE_FINANCIAL_GOAL'; payload: FinancialGoal }
-  
+
   // Health & Nutrition
   | { type: 'SET_NUTRITION_PROFILE'; payload: NutritionProfile }
   | { type: 'ADD_FOOD_ITEM'; payload: FoodItem }
@@ -108,26 +108,26 @@ type AppAction =
   | { type: 'UPDATE_GROCERY_LIST'; payload: GroceryList }
   | { type: 'ADD_RECIPE'; payload: Recipe }
   | { type: 'ADD_MEAL_PLAN'; payload: MealPlan }
-  
+
   // Habits & Time
   | { type: 'ADD_HABIT'; payload: Habit }
   | { type: 'UPDATE_HABIT'; payload: Habit }
   | { type: 'START_TIME_ENTRY'; payload: TimeEntry }
   | { type: 'STOP_TIME_ENTRY'; payload: { id: string; endTime: string; productivity: number } }
   | { type: 'ADD_TIME_ENTRY'; payload: TimeEntry }
-  
+
   // AI & Insights
   | { type: 'ADD_INSIGHT'; payload: Insight }
   | { type: 'DISMISS_INSIGHT'; payload: string }
   | { type: 'ADD_RECOMMENDATION'; payload: Recommendation }
-  
+
   // Notifications & Reminders
   | { type: 'ADD_NOTIFICATION'; payload: Notification }
   | { type: 'MARK_NOTIFICATION_READ'; payload: string }
   | { type: 'ADD_REMINDER'; payload: Reminder }
   | { type: 'COMPLETE_REMINDER'; payload: string }
   | { type: 'SNOOZE_REMINDER'; payload: { id: string; until: string } }
-  
+
   // UI
   | { type: 'TOGGLE_DARK_MODE' }
   | { type: 'SET_ACTIVE_VIEW'; payload: string }
@@ -167,7 +167,7 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
     case 'UPDATE_TASK':
       return {
         ...state,
-        tasks: state.tasks.map(task => 
+        tasks: state.tasks.map(task =>
           task.id === action.payload.id ? action.payload : task
         )
       };
@@ -176,14 +176,14 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
         ...state,
         tasks: state.tasks.filter(task => task.id !== action.payload)
       };
-    
+
     // Notes
     case 'ADD_NOTE':
       return { ...state, notes: [...state.notes, action.payload] };
     case 'UPDATE_NOTE':
       return {
         ...state,
-        notes: state.notes.map(note => 
+        notes: state.notes.map(note =>
           note.id === action.payload.id ? action.payload : note
         )
       };
@@ -192,14 +192,14 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
         ...state,
         notes: state.notes.filter(note => note.id !== action.payload)
       };
-    
+
     // Goals
     case 'ADD_GOAL':
       return { ...state, goals: [...state.goals, action.payload] };
     case 'UPDATE_GOAL':
       return {
         ...state,
-        goals: state.goals.map(goal => 
+        goals: state.goals.map(goal =>
           goal.id === action.payload.id ? action.payload : goal
         )
       };
@@ -208,14 +208,14 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
         ...state,
         goals: state.goals.filter(goal => goal.id !== action.payload)
       };
-    
+
     // Events
     case 'ADD_EVENT':
       return { ...state, events: [...state.events, action.payload] };
     case 'UPDATE_EVENT':
       return {
         ...state,
-        events: state.events.map(event => 
+        events: state.events.map(event =>
           event.id === action.payload.id ? action.payload : event
         )
       };
@@ -224,14 +224,14 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
         ...state,
         events: state.events.filter(event => event.id !== action.payload)
       };
-    
+
     // Financial
     case 'ADD_TRANSACTION':
       return { ...state, transactions: [...state.transactions, action.payload] };
     case 'UPDATE_TRANSACTION':
       return {
         ...state,
-        transactions: state.transactions.map(transaction => 
+        transactions: state.transactions.map(transaction =>
           transaction.id === action.payload.id ? action.payload : transaction
         )
       };
@@ -245,7 +245,7 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
     case 'UPDATE_BUDGET':
       return {
         ...state,
-        budgets: state.budgets.map(budget => 
+        budgets: state.budgets.map(budget =>
           budget.id === action.payload.id ? action.payload : budget
         )
       };
@@ -254,11 +254,11 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
     case 'UPDATE_FINANCIAL_GOAL':
       return {
         ...state,
-        financialGoals: state.financialGoals.map(goal => 
+        financialGoals: state.financialGoals.map(goal =>
           goal.id === action.payload.id ? action.payload : goal
         )
       };
-    
+
     // Health & Nutrition
     case 'SET_NUTRITION_PROFILE':
       return { ...state, nutritionProfile: action.payload };
@@ -271,7 +271,7 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
     case 'UPDATE_GROCERY_LIST':
       return {
         ...state,
-        groceryLists: state.groceryLists.map(list => 
+        groceryLists: state.groceryLists.map(list =>
           list.id === action.payload.id ? action.payload : list
         )
       };
@@ -279,14 +279,14 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
       return { ...state, recipes: [...state.recipes, action.payload] };
     case 'ADD_MEAL_PLAN':
       return { ...state, mealPlans: [...state.mealPlans, action.payload] };
-    
+
     // Habits & Time
     case 'ADD_HABIT':
       return { ...state, habits: [...state.habits, action.payload] };
     case 'UPDATE_HABIT':
       return {
         ...state,
-        habits: state.habits.map(habit => 
+        habits: state.habits.map(habit =>
           habit.id === action.payload.id ? action.payload : habit
         )
       };
@@ -306,27 +306,27 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
       };
     case 'ADD_TIME_ENTRY':
       return { ...state, timeEntries: [...state.timeEntries, action.payload] };
-    
+
     // AI & Insights
     case 'ADD_INSIGHT':
       return { ...state, insights: [...state.insights, action.payload] };
     case 'DISMISS_INSIGHT':
       return {
         ...state,
-        insights: state.insights.map(insight => 
+        insights: state.insights.map(insight =>
           insight.id === action.payload ? { ...insight, dismissed: true } : insight
         )
       };
     case 'ADD_RECOMMENDATION':
       return { ...state, recommendations: [...state.recommendations, action.payload] };
-    
+
     // Notifications & Reminders
     case 'ADD_NOTIFICATION':
       return { ...state, notifications: [...state.notifications, action.payload] };
     case 'MARK_NOTIFICATION_READ':
       return {
         ...state,
-        notifications: state.notifications.map(notification => 
+        notifications: state.notifications.map(notification =>
           notification.id === action.payload ? { ...notification, read: true } : notification
         )
       };
@@ -335,18 +335,18 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
     case 'COMPLETE_REMINDER':
       return {
         ...state,
-        reminders: state.reminders.map(reminder => 
+        reminders: state.reminders.map(reminder =>
           reminder.id === action.payload ? { ...reminder, completed: true } : reminder
         )
       };
     case 'SNOOZE_REMINDER':
       return {
         ...state,
-        reminders: state.reminders.map(reminder => 
+        reminders: state.reminders.map(reminder =>
           reminder.id === action.payload.id ? { ...reminder, snoozedUntil: action.payload.until } : reminder
         )
       };
-    
+
     // UI
     case 'TOGGLE_DARK_MODE':
       return { ...state, darkMode: !state.darkMode };
@@ -354,7 +354,7 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
       return { ...state, activeView: action.payload };
     case 'LOAD_DATA':
       return { ...state, ...action.payload };
-    
+
     default:
       return state;
   }
@@ -390,24 +390,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     const checkAndCreateNotifications = () => {
       const now = new Date();
-      
+
       // Nutrition notifications
       if (state.nutritionProfile) {
         const today = new Date().toDateString();
-        const todayMeals = state.mealEntries.filter(meal => 
+        const todayMeals = state.mealEntries.filter(meal =>
           new Date(meal.date).toDateString() === today
         );
-        
+
         const dailyCalories = todayMeals.reduce((sum, meal) => sum + meal.totalCalories, 0);
         const targetCalories = state.nutritionProfile.dailyCalories;
-        
+
         // Low calorie warning
         if (now.getHours() >= 18 && dailyCalories < targetCalories * 0.6) {
-          const existingNotification = state.notifications.find(n => 
-            n.category === 'nutrition' && n.title.includes('Low calorie') && 
+          const existingNotification = state.notifications.find(n =>
+            n.category === 'nutrition' && n.title.includes('Low calorie') &&
             new Date(n.createdAt).toDateString() === today
           );
-          
+
           if (!existingNotification) {
             dispatch({
               type: 'ADD_NOTIFICATION',
@@ -423,17 +423,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             });
           }
         }
-        
+
         // Protein reminder
         const dailyProtein = todayMeals.reduce((sum, meal) => sum + meal.totalMacros.protein, 0);
         const targetProtein = state.nutritionProfile.macros.protein;
-        
+
         if (now.getHours() >= 16 && dailyProtein < targetProtein * 0.5) {
-          const existingNotification = state.notifications.find(n => 
-            n.category === 'nutrition' && n.title.includes('protein') && 
+          const existingNotification = state.notifications.find(n =>
+            n.category === 'nutrition' && n.title.includes('protein') &&
             new Date(n.createdAt).toDateString() === today
           );
-          
+
           if (!existingNotification) {
             dispatch({
               type: 'ADD_NOTIFICATION',
@@ -450,13 +450,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           }
         }
       }
-      
+
       // Budget notifications
       state.budgets.forEach(budget => {
         const currentMonth = new Date();
         const monthStart = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
         const monthEnd = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 0);
-        
+
         const monthlyExpenses = state.transactions
           .filter(t => t.type === 'expense' && t.category === budget.category)
           .filter(t => {
@@ -464,15 +464,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             return transactionDate >= monthStart && transactionDate <= monthEnd;
           })
           .reduce((sum, t) => sum + t.amount, 0);
-        
+
         const percentage = (monthlyExpenses / budget.limit) * 100;
-        
+
         if (percentage >= budget.alertThreshold && percentage < 100) {
-          const existingNotification = state.notifications.find(n => 
-            n.category === 'finance' && n.message.includes(budget.category) && 
+          const existingNotification = state.notifications.find(n =>
+            n.category === 'finance' && n.message.includes(budget.category) &&
             new Date(n.createdAt).toDateString() === now.toDateString()
           );
-          
+
           if (!existingNotification) {
             dispatch({
               type: 'ADD_NOTIFICATION',
@@ -488,11 +488,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             });
           }
         } else if (percentage >= 100) {
-          const existingNotification = state.notifications.find(n => 
-            n.category === 'finance' && n.message.includes('exceeded') && n.message.includes(budget.category) && 
+          const existingNotification = state.notifications.find(n =>
+            n.category === 'finance' && n.message.includes('exceeded') && n.message.includes(budget.category) &&
             new Date(n.createdAt).toDateString() === now.toDateString()
           );
-          
+
           if (!existingNotification) {
             dispatch({
               type: 'ADD_NOTIFICATION',
@@ -509,18 +509,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           }
         }
       });
-      
+
       // Goal deadline notifications
       state.goals.forEach(goal => {
         const targetDate = new Date(goal.targetDate);
         const daysUntilDeadline = Math.ceil((targetDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
-        
+
         if (daysUntilDeadline <= 7 && daysUntilDeadline > 0 && goal.progress < 80) {
-          const existingNotification = state.notifications.find(n => 
-            n.category === 'goals' && n.message.includes(goal.title) && 
+          const existingNotification = state.notifications.find(n =>
+            n.category === 'goals' && n.message.includes(goal.title) &&
             new Date(n.createdAt).toDateString() === now.toDateString()
           );
-          
+
           if (!existingNotification) {
             dispatch({
               type: 'ADD_NOTIFICATION',
@@ -537,15 +537,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           }
         }
       });
-      
+
       // Habit streak notifications
       state.habits.forEach(habit => {
         if (habit.streak >= 7 && habit.streak % 7 === 0) {
-          const existingNotification = state.notifications.find(n => 
+          const existingNotification = state.notifications.find(n =>
             n.category === 'habits' && n.message.includes(habit.name) && n.message.includes('streak') &&
             new Date(n.createdAt).toDateString() === now.toDateString()
           );
-          
+
           if (!existingNotification) {
             dispatch({
               type: 'ADD_NOTIFICATION',
@@ -566,10 +566,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     // Check for notifications every 30 minutes
     const interval = setInterval(checkAndCreateNotifications, 30 * 60 * 1000);
-    
+
     // Check immediately on mount
     checkAndCreateNotifications();
-    
+
     return () => clearInterval(interval);
   }, [state.nutritionProfile, state.mealEntries, state.budgets, state.transactions, state.goals, state.habits, state.notifications]);
 

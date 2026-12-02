@@ -29,10 +29,10 @@ const HabitsView: React.FC = () => {
   const toggleHabitCompletion = (habit: Habit, date: Date) => {
     const dateStr = format(date, 'yyyy-MM-dd');
     const existingCompletion = habit.completions.find(c => c.date === dateStr);
-    
+
     let updatedCompletions: HabitCompletion[];
     if (existingCompletion) {
-      updatedCompletions = habit.completions.map(c => 
+      updatedCompletions = habit.completions.map(c =>
         c.date === dateStr ? { ...c, completed: !c.completed } : c
       );
     } else {
@@ -46,11 +46,11 @@ const HabitsView: React.FC = () => {
 
     let currentStreak = 0;
     const today = new Date();
-    
+
     for (let i = 0; i < sortedCompletions.length; i++) {
       const completionDate = new Date(sortedCompletions[i].date);
       const daysDiff = Math.floor((today.getTime() - completionDate.getTime()) / (1000 * 60 * 60 * 24));
-      
+
       if (daysDiff === i) {
         currentStreak++;
       } else {
@@ -152,7 +152,7 @@ const HabitsView: React.FC = () => {
                 {weekDays.map(day => {
                   const isCompleted = getHabitCompletionForDate(habit, day);
                   const isToday = isSameDay(day, new Date());
-                  
+
                   return (
                     <button
                       key={day.toISOString()}
@@ -235,7 +235,7 @@ const AddHabitModal: React.FC<{
               required
             />
           </div>
-          
+
           <div>
             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
               Description

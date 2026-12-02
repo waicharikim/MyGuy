@@ -1,6 +1,6 @@
 import React from 'react';
-import { 
-  Home, CheckSquare, FileText, Target, Calendar, 
+import {
+  Home, CheckSquare, FileText, Target, Calendar,
   DollarSign, Heart, Zap, Clock, Brain, Play, Pause,
   Bot, BarChart3, Settings
 } from 'lucide-react';

@@ -105,8 +105,8 @@ const AutomationView: React.FC = () => {
   const [showCreateRule, setShowCreateRule] = useState(false);
 
   const toggleRule = (ruleId: string) => {
-    setAutomationRules(rules => 
-      rules.map(rule => 
+    setAutomationRules(rules =>
+      rules.map(rule =>
         rule.id === ruleId ? { ...rule, active: !rule.active } : rule
       )
     );
@@ -170,7 +170,7 @@ const AutomationView: React.FC = () => {
                 <div className="flex-1">
                   <h4 className="font-semibold text-slate-900 dark:text-white">{rule.name}</h4>
                   <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">{rule.description}</p>
-                  
+
                   <div className="flex items-center space-x-4 mt-3 text-sm text-slate-500">
                     <span>Triggered {rule.timesTriggered} times</span>
                     {rule.lastTriggered && (
@@ -179,13 +179,13 @@ const AutomationView: React.FC = () => {
                   </div>
                 </div>
               </div>
-              
+
               <div className="flex items-center space-x-2">
                 <button
                   onClick={() => toggleRule(rule.id)}
                   className={`p-2 rounded-lg transition-colors ${
-                    rule.active 
-                      ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400' 
+                    rule.active
+                      ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400'
                       : 'bg-slate-100 dark:bg-slate-700 text-slate-400'
                   }`}
                 >

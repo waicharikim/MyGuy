@@ -34,20 +34,20 @@ const AnalyticsView: React.FC = () => {
         return mealDate >= start && mealDate <= end;
       })
       .reduce((sum, meal, _, arr) => sum + meal.totalCalories / arr.length, 0),
-    
+
     mealConsistency: state.mealEntries
       .filter(meal => {
         const mealDate = new Date(meal.date);
         return mealDate >= start && mealDate <= end;
       }).length,
-    
-    nutritionGoalAdherence: state.nutritionProfile ? 
+
+    nutritionGoalAdherence: state.nutritionProfile ?
       (state.mealEntries
         .filter(meal => {
           const mealDate = new Date(meal.date);
           return mealDate >= start && mealDate <= end;
         })
-        .filter(meal => 
+        .filter(meal =>
           Math.abs(meal.totalCalories - state.nutritionProfile!.dailyCalories) <= 200
         ).length / Math.max(state.mealEntries.length, 1)) * 100 : 0
   };
@@ -57,14 +57,14 @@ const AnalyticsView: React.FC = () => {
     totalIncome: state.transactions
       .filter(t => t.type === 'income' && new Date(t.date) >= start && new Date(t.date) <= end)
       .reduce((sum, t) => sum + t.amount, 0),
-    
+
     totalExpenses: state.transactions
       .filter(t => t.type === 'expense' && new Date(t.date) >= start && new Date(t.date) <= end)
       .reduce((sum, t) => sum + t.amount, 0),
-    
+
     savingsRate: 0,
-    
-    budgetAdherence: state.budgets.length > 0 ? 
+
+    budgetAdherence: state.budgets.length > 0 ?
       (state.budgets.filter(budget => {
         const spent = state.transactions
           .filter(t => t.type === 'expense' && t.category === budget.category)
@@ -73,7 +73,7 @@ const AnalyticsView: React.FC = () => {
       }).length / state.budgets.length) * 100 : 0
   };
 
-  financeMetrics.savingsRate = financeMetrics.totalIncome > 0 ? 
+  financeMetrics.savingsRate = financeMetrics.totalIncome > 0 ?
     ((financeMetrics.totalIncome - financeMetrics.totalExpenses) / financeMetrics.totalIncome) * 100 : 0;
 
   // Productivity Analytics
@@ -84,17 +84,17 @@ const AnalyticsView: React.FC = () => {
         return entryDate >= start && entryDate <= end;
       })
       .reduce((sum, entry, _, arr) => sum + entry.productivity / arr.length, 0),
-    
+
     totalFocusTime: state.timeEntries
       .filter(entry => {
         const entryDate = new Date(entry.startTime);
         return entryDate >= start && entryDate <= end;
       })
       .reduce((sum, entry) => sum + (entry.duration || 0), 0),
-    
+
     goalCompletionRate: state.goals.length > 0 ?
       (state.goals.filter(goal => goal.progress >= 100).length / state.goals.length) * 100 : 0,
-    
+
     habitConsistency: state.habits.length > 0 ?
       state.habits.reduce((sum, habit) => sum + habit.streak, 0) / state.habits.length : 0
   };
@@ -161,7 +161,7 @@ const AnalyticsView: React.FC = () => {
               </p>
             </div>
           </div>
-          
+
           <div className="flex items-start space-x-3">
             <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
             <div>
@@ -171,7 +171,7 @@ const AnalyticsView: React.FC = () => {
               </p>
             </div>
           </div>
-          
+
           <div className="flex items-start space-x-3">
             <div className="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
             <div>

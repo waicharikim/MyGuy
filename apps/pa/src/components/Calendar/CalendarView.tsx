@@ -15,7 +15,7 @@ const CalendarView: React.FC = () => {
   const days = eachDayOfInterval({ start: monthStart, end: monthEnd });
 
   const getEventsForDate = (date: Date) => {
-    return state.events.filter(event => 
+    return state.events.filter(event =>
       isSameDay(new Date(event.startTime), date)
     );
   };
@@ -207,8 +207,8 @@ const CalendarView: React.FC = () => {
       </div>
 
       {showAddEvent && (
-        <AddEventModal 
-          onAdd={handleAddEvent} 
+        <AddEventModal
+          onAdd={handleAddEvent}
           onClose={() => setShowAddEvent(false)}
           selectedDate={selectedDate}
         />
@@ -254,7 +254,7 @@ const AddEventModal: React.FC<{
               required
             />
           </div>
-          
+
           <div>
             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
               Description
